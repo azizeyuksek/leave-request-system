@@ -34,9 +34,14 @@ Aynı zamanda gerçek hayattada olabilecek bir iş süreciyle ilgili talep/izin 
 - POST : Yeni izin talebi oluşturur  
 - PUT : Talep durumunu günceller  
 
+## Hata Yönetimi
+
+Formda eksik alan bırakıldığında yada form boş gönderilidiğinde HTML validasyonu devreye girerek kullanıcıyı lütfen burayı doldurunuz adlı uyarı verir .
 
 ## Proje Nasıl Çalıştırılır?
 
 1. Projeyi indir:
 ```bash
 https://github.com/azizeyuksek/leave-request-system.git
+
+
