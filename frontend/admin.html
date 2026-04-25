@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yönetici Paneli</title>
+</head>
+<body>
+
+    <h2>Yönetici Paneli - İzin Talepleri</h2>
+
+    <button onclick="getRequests()">Talepleri Getir</button>
+
+    <div id="requests"></div>
+
+    <script>
+        function getRequests() {
+            fetch("http://127.0.0.1:5000/izinler")
+                .then(res => res.json())
+                .then(data => {
+                    let area = document.getElementById("requests");
+                    area.innerHTML = "";
+
+                    data.forEach(item => {
+                        area.innerHTML += `
+                            <div style="border:1px solid black; padding:10px; margin:10px;">
+                                <p><b>Ad Soyad:</b> ${item.name}</p>
+                                <p><b>İzin Türü:</b> ${item.type}</p>
+                                <p><b>Başlangıç:</b> ${item.start_date}</p>
+                                <p><b>Bitiş:</b> ${item.end_date}</p>
+                                <p><b>Açıklama:</b> ${item.description}</p>
+                                <p><b>Durum:</b> ${item.status}</p>
+
+                                <button onclick="updateStatus(${item.id}, 'Onaylandı')">Onayla</button>
+                                <button onclick="updateStatus(${item.id}, 'Reddedildi')">Reddet</button>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        function updateStatus(id, status) {
+            fetch(`http://127.0.0.1:5000/izin-durum/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ status: status })
+            })
+            .then(res => res.json())
+            .then(data => {
+                getRequests();
+            });
+        }
+    </script>
+
+</body>
+</html>
