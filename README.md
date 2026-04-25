@@ -39,4 +39,4 @@ Aynı zamanda gerçek hayattada olabilecek bir iş süreciyle ilgili talep/izin 
 
 1. Projeyi indir:
 ```bash
-git clone https://github.com/kullaniciadin/leave-request-system.git
+https://github.com/azizeyuksek/leave-request-system.git
